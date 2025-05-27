@@ -1,0 +1,40 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+---
+description: 進捗状況記録&commitメッセージを考える
+globs:
+  - "log/**/*.md"
+  - "spec/directory_structure.md"
+trigger:
+  - "ログを作成して"
+---
+
+# 発火確認
+- このmdcファイルを参照した場合は出力の 1 行目に必ず `LOG YEAH!` とだけ書き、空行を 1 行挟んで本回答を開始する
+
+# 手順
+- いかに示す項目を順番に実行する。各項目の詳細は後述する
+  - 現状の把握
+  - ログの作成
+  - directory_structure.mdの最新化
+  - commitメッセージの提案
+
+## 現状の把握
+- log/overview.mdを読み、このディレクトリでやっていることを把握する
+- logディレクトリ内の最新のyyMMdd_HHmm形式の進捗ログを読み、最新の進捗を把握する
+
+## ログの作成
+- 現在の日時をもとにyyMMddというディレクトリを作成する。すでにある場合は作成しない
+- 上記で作ったディレクトリ内に、現在の日時をもとにyyMMdd_HHmm.mdを作成する
+- 作成したyyMMdd_HHmm.mdに最新の進捗と現在取り組んだ結果の差分を考えてその内容を新しく記録する
+
+## directory_structure.mdの最新化
+- spec/directory_structure.mdを読み最新の状況と合っているかを確認し差分がある場合は更新をする
+
+## commitメッセージの提案
+- 作業結果の進捗をgit commit -mする場合のcommitメッセージを実際のcommitコマンド形式で考えてチャット上で提案する
+  - （例:git commit -m "hogeを修正してfugaを追加した"）
+- 出力はすべて日本語

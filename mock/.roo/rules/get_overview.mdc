@@ -1,0 +1,20 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+---
+description: 現状把握&進捗確認
+globs:
+  - "log/**/*.md"
+  - "pos-report/*"
+trigger:
+  - "現状を把握して"
+---
+
+# 手順
+- このmdcファイルを参照した場合は出力の 1 行目に必ず `GET YEAH!` とだけ書き、空行を 1 行挟んで本回答を開始する
+- log/overview.mdを読み、このディレクトリでやっていることを把握する
+- logディレクトリ内の最新のyyMMdd_HHmm形式の進捗ログを読み、最新の進捗を把握する
+- 必要に応じてlogディレクトリないの過去のyyMMdd_HHmm形式の進捗ログを読んで下さい。
+- 必要に応じてpos-reportファイル内を読み込んで理解して
