@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import ColorPaletteViewer from './pages/ColorPaletteViewer';
+import Home from './pages/Home';
 import './App.css';
 
 function App() {
@@ -10,17 +11,10 @@ function App() {
         {/* ColorPaletteViewerはレイアウトなしで表示 */}
         <Route path="/dev/colors" element={<ColorPaletteViewer />} />
         
-        {/* ホームページのみ表示 */}
+        {/* ホームページ */}
         <Route path="/*" element={
           <MainLayout>
-            <div style={{
-              padding: '32px',
-              textAlign: 'center',
-              color: '#2F2F2F',
-              fontSize: '18px'
-            }}>
-              ホーム（準備中）
-            </div>
+            <Home />
           </MainLayout>
         } />
       </Routes>

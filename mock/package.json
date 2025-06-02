@@ -10,16 +10,17 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
   "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "file:./packages/@fortawesome/fortawesome-fontawesome-svg-core-6.4.2.tgz",
+    "@fortawesome/free-brands-svg-icons": "file:./packages/@fortawesome/fortawesome-free-brands-svg-icons-6.4.2.tgz",
+    "@fortawesome/pro-duotone-svg-icons": "file:./packages/@fortawesome/fortawesome-pro-duotone-svg-icons-6.4.2.tgz",
+    "@fortawesome/pro-light-svg-icons": "file:./packages/@fortawesome/fortawesome-pro-light-svg-icons-6.4.2.tgz",
+    "@fortawesome/pro-regular-svg-icons": "file:./packages/@fortawesome/fortawesome-pro-regular-svg-icons-6.4.2.tgz",
+    "@fortawesome/pro-solid-svg-icons": "file:./packages/@fortawesome/fortawesome-pro-solid-svg-icons-6.4.2.tgz",
+    "@fortawesome/react-fontawesome": "file:./packages/@fortawesome/fortawesome-react-fontawesome-0.2.2.tgz",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.8.0",
-    "@fortawesome/fontawesome-svg-core": "file:./packages/@fortawesome/fortawesome-fontawesome-svg-core-6.4.2.tgz",
-    "@fortawesome/react-fontawesome": "file:./packages/@fortawesome/fortawesome-react-fontawesome-0.2.2.tgz",
-    "@fortawesome/pro-solid-svg-icons": "file:./packages/@fortawesome/fortawesome-pro-solid-svg-icons-6.4.2.tgz",
-    "@fortawesome/pro-regular-svg-icons": "file:./packages/@fortawesome/fortawesome-pro-regular-svg-icons-6.4.2.tgz",
-    "@fortawesome/pro-light-svg-icons": "file:./packages/@fortawesome/fortawesome-pro-light-svg-icons-6.4.2.tgz",
-    "@fortawesome/pro-duotone-svg-icons": "file:./packages/@fortawesome/fortawesome-pro-duotone-svg-icons-6.4.2.tgz",
-    "@fortawesome/free-brands-svg-icons": "file:./packages/@fortawesome/fortawesome-free-brands-svg-icons-6.4.2.tgz"
+    "recharts": "^2.15.3"
   },
   "devDependencies": {
     "@types/react": "^18.2.66",
