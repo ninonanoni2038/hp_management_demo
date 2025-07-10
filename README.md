@@ -11,29 +11,12 @@
 git clone <このリポジトリのURL> your-mock-project-name
 cd your-mock-project-name
 
-# Gitの履歴をリセット（新しいプロジェクトとして開始）
-rm -rf .git
-git init
-git add .
-git commit -m "Initial commit from Respo mock template"
-
 # 依存関係のインストール
 cd mock
 npm install
 
 # 開発サーバーの起動
 npm run dev
-```
-
-### 既存のテンプレートを更新する場合
-
-```bash
-# 最新のテンプレートを取得
-git pull origin main
-
-# 依存関係の更新
-cd mock
-npm install
 ```
 
 ## 📁 プロジェクト構成
