@@ -28,21 +28,23 @@ respo-mock-template/
 │   ├── respo_overview.md          # Respoサービス概要
 │   ├── text_guide_line.md         # ブランドトーン・ライティングガイド
 │   ├── user_info.md               # ユーザー情報・ITリテラシー
-│   └── refactoring_checklist.md   # リファクタリング履歴
-├── log/                           # ログファイル
-└── mock/                          # メインのReactアプリケーション
+└── mock/                          # 📦 メインのReactモックテンプレート
     ├── src/
     │   ├── App.tsx                # メインアプリケーション
     │   ├── pages/                 # ページコンポーネント
-    │   │   ├── Home.tsx          # ホームページ
+    │   │   ├── Home.tsx          # シンプルなホームページ
     │   │   └── ColorPaletteViewer.tsx # カラーパレット表示
     │   ├── layouts/               # レイアウトコンポーネント
-    │   │   └── MainLayout.tsx     # メインレイアウト
+    │   │   └── MainLayout.tsx     # サイドバー+ヘッダーレイアウト
+    │   ├── hooks/                 # カスタムフック
+    │   │   └── useResponsive.tsx  # レスポンシブ制御
     │   └── styles/                # スタイル定義
     │       ├── primitiveColors.ts # 基本カラーパレット
     │       └── semanticColors.ts  # セマンティックカラー
+    ├── packages/                  # FontAwesome Pro パッケージ
     ├── package.json
-    └── README.md                  # Reactアプリの詳細説明
+    ├── vite.config.ts
+    └── tsconfig.json
 ```
 
 ## 🎨 デザインシステム
@@ -53,7 +55,7 @@ respo-mock-template/
 - **Red/Green/Orange/Blue**: ステータス表示用
 
 ### カラーパレットの確認
-開発サーバー起動後、`http://localhost:5173/dev/colors`でカラーパレットを確認できます。
+開発サーバー起動後、`/dev/colors`でカラーパレットを確認できます。
 
 ## 🔧 開発ガイド
 
@@ -63,13 +65,22 @@ respo-mock-template/
 ```tsx
 // mock/src/pages/NewPage.tsx
 import React from 'react';
-import { Object, Surface, Border, Text } from '../styles/semanticColors';
+import { Background, Text } from '../styles/semanticColors';
 
 const NewPage: React.FC = () => {
   return (
-    <div>
-      <h1>新しいページ</h1>
-      {/* ページ内容 */}
+    <div style={{
+      padding: '24px',
+      backgroundColor: Background.Default,
+      minHeight: '100vh'
+    }}>
+      <h1 style={{
+        color: Text.Primary,
+        marginBottom: '16px'
+      }}>新しいページ</h1>
+      <p style={{ color: Text.Secondary }}>
+        ここに新しいページの内容を追加してください
+      </p>
     </div>
   );
 };
@@ -89,8 +100,8 @@ import NewPage from './pages/NewPage';
 3. **サイドメニューの更新**
 ```tsx
 // mock/src/layouts/MainLayout.tsx
+// menuItems配列に新しいアイテムを追加
 const menuItems = [
-  // 既存のカテゴリに追加、または新しいカテゴリを作成
   {
     category: 'カテゴリ名',
     items: [
@@ -114,17 +125,23 @@ npm run lint     # ESLintによるコードチェック
 ## 📋 テンプレートの特徴
 
 ### ✅ 実装済み機能
-- レスポンシブレイアウト
-- サイドメニューナビゲーション（表示のみ、リンク無効）
-- 動的ヘッダータイトル
-- ダッシュボードページ
-- FontAwesome Pro アイコン
-- 統一されたデザインシステム
-- カラーパレットビューアー（開発者向け）
+- **レスポンシブレイアウト** - useResponsiveフック
+- **サイドメニューナビゲーション** - MainLayoutコンポーネント
+- **動的ヘッダータイトル** - ページごとの自動タイトル設定
+- **シンプルなホームページ** - 基本的なウェルカムメッセージ
+- **FontAwesome Pro アイコン** - 完全なアイコンセット
+- **統一されたデザインシステム** - Respoブランドカラー
+- **カラーパレットビューアー** - 開発者向けツール
 
-### 🎯 対象システム
+### 🎯 モックテンプレートとして最適
+- **最小限の構成** - 必要なコンポーネントのみ
+- **拡張しやすい設計** - 新機能の追加が容易
+- **統一されたスタイル** - Respoブランドガイドライン準拠
+
+### 🔧 想定される拡張機能
 - **予約台帳システム**: 予約一覧、予約詳細、予約編集など
 - **POSレジシステム**: 商品登録、会計処理、売上管理など
+- **ダッシュボード**: 売上分析、顧客管理、レポート機能など
 
 ## 🛠 技術スタック
 
@@ -142,9 +159,6 @@ npm run lint     # ESLintによるコードチェック
 - [ブランドトーン・ライティングガイド](docs/text_guide_line.md)
 - [ユーザー情報・ITリテラシー](docs/user_info.md)
 
-## 🔄 更新履歴
-
-最新のリファクタリング履歴は[refactoring_checklist.md](docs/refactoring_checklist.md)を参照してください。
 
 ## 📄 ライセンス
 
